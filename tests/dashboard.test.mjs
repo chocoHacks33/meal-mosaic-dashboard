@@ -1,7 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { formatCurrency, mealCardMarkup, meals, summarizeMeals } from "../app.mjs";
+import {
+  buildPrepLoad,
+  formatCurrency,
+  mealCardMarkup,
+  meals,
+  prepChartMarkup,
+  summarizeMeals,
+} from "../app.mjs";
 
 test("sample menu contains distinct meal entries", () => {
   assert.equal(meals.length, 6);
@@ -34,4 +41,17 @@ test("meal cards include key planning details", () => {
   assert.match(card, /Prep ahead/);
   assert.match(card, /\$8\.40/);
   assert.equal(formatCurrency(12.5), "$12.50");
+});
+
+test("prep load groups repeated days in calendar order", () => {
+  const extraMonday = { ...meals[0], id: "second-monday", prepMinutes: 8 };
+  const load = buildPrepLoad([...meals, extraMonday]);
+  assert.deepEqual(load[0], { day: "Monday", minutes: 20 });
+  assert.equal(load.at(-1).day, "Sunday");
+});
+
+test("prep chart exposes day and minute context", () => {
+  const chart = prepChartMarkup(meals);
+  assert.match(chart, /Wednesday: 38 minutes of preparation/);
+  assert.match(chart, /--prep-width: 100%/);
 });
