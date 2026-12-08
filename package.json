@@ -1,0 +1,10 @@
+{
+  "name": "meal-mosaic-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check app.mjs && node --test tests/*.test.mjs"
+  }
+}
+

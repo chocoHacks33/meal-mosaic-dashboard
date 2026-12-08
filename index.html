@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A calm weekly meal-planning dashboard for cost, protein, servings, and prep time."
+    />
+    <title>Meal Mosaic Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Weekly kitchen plan</p>
+          <h1>Meal Mosaic</h1>
+          <p class="hero__lede">
+            See the week’s menu, grocery spend, and prep effort before cooking starts.
+          </p>
+        </div>
+        <div class="week-badge" aria-label="Plan status">
+          <span>Plan status</span>
+          <strong>6 meals ready</strong>
+        </div>
+      </header>
+
+      <section class="metrics" aria-label="Weekly meal summary">
+        <article class="metric-card metric-card--sage">
+          <p>Planned spend</p>
+          <strong id="total-cost">$0.00</strong>
+          <span>across the full menu</span>
+        </article>
+        <article class="metric-card metric-card--peach">
+          <p>Total servings</p>
+          <strong id="total-servings">0</strong>
+          <span>portions prepared</span>
+        </article>
+        <article class="metric-card metric-card--sky">
+          <p>Average protein</p>
+          <strong id="average-protein">0 g</strong>
+          <span>per serving</span>
+        </article>
+        <article class="metric-card metric-card--sand">
+          <p>Kitchen time</p>
+          <strong id="total-prep">0 min</strong>
+          <span>active preparation</span>
+        </article>
+      </section>
+
+      <section class="panel" aria-labelledby="meal-plan-heading">
+        <div class="panel__heading">
+          <div>
+            <p class="eyebrow">The menu</p>
+            <h2 id="meal-plan-heading">This week’s meal plan</h2>
+          </div>
+          <p class="panel__note">A balanced sample week with repeat-friendly portions.</p>
+        </div>
+        <div id="meal-list" class="meal-grid" aria-live="polite"></div>
+      </section>
+
+      <footer>
+        <p>Meal Mosaic keeps planning local, lightweight, and easy to scan.</p>
+      </footer>
+    </main>
+
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
+
