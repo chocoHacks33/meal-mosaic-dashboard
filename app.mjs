@@ -97,6 +97,54 @@ export function formatCurrency(value) {
   }).format(value);
 }
 
+export function sanitizeCsvCell(value) {
+  let text = String(value ?? "");
+  if (/^[\t\r ]*[=+\-@]/.test(text)) text = `'${text}`;
+  return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+}
+
+export function createMealsCsv(items) {
+  const header = [
+    "Day",
+    "Type",
+    "Meal",
+    "Cuisine",
+    "Servings",
+    "Protein (g)",
+    "Prep (min)",
+    "Cost",
+    "Status",
+  ];
+  const rows = items.map((meal) => [
+    meal.day,
+    meal.type,
+    meal.name,
+    meal.cuisine,
+    meal.servings,
+    meal.protein,
+    meal.prepMinutes,
+    meal.cost.toFixed(2),
+    meal.status,
+  ]);
+
+  return [header, ...rows]
+    .map((row) => row.map(sanitizeCsvCell).join(","))
+    .join("\r\n");
+}
+
+export function downloadMealsCsv(items, documentRef = document, urlApi = URL) {
+  const csv = createMealsCsv(items);
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const objectUrl = urlApi.createObjectURL(blob);
+  const link = documentRef.createElement("a");
+  link.href = objectUrl;
+  link.download = "meal-mosaic-weekly-plan.csv";
+  documentRef.body.append(link);
+  link.click();
+  link.remove();
+  urlApi.revokeObjectURL(objectUrl);
+}
+
 function escapeHtml(value) {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -137,5 +185,12 @@ export function renderDashboard(documentRef = document, items = meals) {
 
 if (typeof document !== "undefined") {
   renderDashboard();
+  const exportButton = document.querySelector("#export-meals");
+  const exportStatus = document.querySelector("#export-status");
+
+  exportButton.addEventListener("click", () => {
+    downloadMealsCsv(meals);
+    exportStatus.textContent = `Downloaded ${meals.length} meals as a CSV file.`;
+  });
 }
 
