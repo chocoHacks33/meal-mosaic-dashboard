@@ -18,6 +18,7 @@ The check command validates the browser module and runs the Node test suite.
 
 - Responsive weekly meal cards with type, cuisine, servings, and prep details
 - Summary metrics for cost, protein, portions, and prep time
+- A configurable weekly grocery-budget target saved in local browser storage
 - Accessible semantic structure and visible focus styles
 - Pure data helpers covered by built-in Node tests
 

@@ -97,6 +97,34 @@ export function formatCurrency(value) {
   }).format(value);
 }
 
+export const budgetStorageKey = "meal-mosaic-weekly-budget";
+
+export function normalizeBudgetTarget(value, fallback = 100) {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed > 0 ? Math.round(parsed * 100) / 100 : fallback;
+}
+
+export function calculateBudgetProgress(spend, target) {
+  const difference = Math.round((target - spend) * 100) / 100;
+  return {
+    difference,
+    percent: Math.min(100, Math.round((spend / target) * 100)),
+    isOverBudget: difference < 0,
+  };
+}
+
+export function readBudgetTarget(storage, fallback = 100) {
+  try {
+    return normalizeBudgetTarget(storage.getItem(budgetStorageKey), fallback);
+  } catch {
+    return fallback;
+  }
+}
+
+export function writeBudgetTarget(storage, target) {
+  storage.setItem(budgetStorageKey, String(target));
+}
+
 function escapeHtml(value) {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -135,7 +163,37 @@ export function renderDashboard(documentRef = document, items = meals) {
   documentRef.querySelector("#meal-list").innerHTML = items.map(mealCardMarkup).join("");
 }
 
+export function renderBudgetTarget(documentRef, target, spend = summarizeMeals(meals).cost) {
+  const progress = calculateBudgetProgress(spend, target);
+  const message = progress.isOverBudget
+    ? `${formatCurrency(Math.abs(progress.difference))} over the weekly target`
+    : `${formatCurrency(progress.difference)} left in the weekly target`;
+
+  documentRef.querySelector("#budget-target").value = String(target);
+  documentRef.querySelector("#budget-message").textContent = message;
+  documentRef.querySelector("#budget-progress").value = progress.percent;
+  documentRef.querySelector("#budget-progress-text").textContent =
+    `${progress.percent}% of ${formatCurrency(target)} planned`;
+}
+
 if (typeof document !== "undefined") {
   renderDashboard();
+  const budgetForm = document.querySelector("#budget-form");
+  const budgetInput = document.querySelector("#budget-target");
+  let budgetTarget = readBudgetTarget(window.localStorage);
+  renderBudgetTarget(document, budgetTarget);
+
+  budgetForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!budgetForm.reportValidity()) return;
+
+    budgetTarget = normalizeBudgetTarget(budgetInput.value, budgetTarget);
+    try {
+      writeBudgetTarget(window.localStorage, budgetTarget);
+    } catch {
+      // The target still works for this session when storage is unavailable.
+    }
+    renderBudgetTarget(document, budgetTarget);
+  });
 }
 

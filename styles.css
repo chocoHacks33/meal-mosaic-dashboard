@@ -156,6 +156,102 @@ h1 {
   box-shadow: var(--shadow);
 }
 
+.budget-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 1.25rem;
+}
+
+.budget-panel h2 {
+  margin-bottom: 0.45rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.6rem, 4vw, 2.35rem);
+  font-weight: 500;
+}
+
+.budget-panel__copy > p:not(.eyebrow) {
+  margin-bottom: 0.6rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.budget-panel progress {
+  width: min(100%, 28rem);
+  height: 0.75rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: #edf0ea;
+}
+
+.budget-panel progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: #edf0ea;
+}
+
+.budget-panel progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--sage-dark);
+}
+
+.budget-panel progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: var(--sage-dark);
+}
+
+.budget-progress-text {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.budget-form {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.55rem 0.75rem;
+  align-items: end;
+}
+
+.budget-form label {
+  grid-column: 1 / -1;
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.currency-input {
+  display: flex;
+  align-items: center;
+  border: 1px solid #bdc8bf;
+  border-radius: 0.7rem;
+  background: #fff;
+}
+
+.currency-input span {
+  padding-left: 0.75rem;
+  color: var(--muted);
+}
+
+.currency-input input {
+  width: 7rem;
+  padding: 0.65rem 0.7rem 0.65rem 0.25rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+
+.budget-form button {
+  padding: 0.7rem 0.95rem;
+  border: 0;
+  border-radius: 0.7rem;
+  color: #fff;
+  background: var(--sage-dark);
+  font-weight: 750;
+  cursor: pointer;
+}
+
 .panel__heading {
   display: flex;
   align-items: end;
@@ -305,5 +401,9 @@ footer {
   .metrics,
   .meal-grid { grid-template-columns: 1fr; }
   .metric-card { min-height: 8.5rem; }
+  .budget-panel { grid-template-columns: 1fr; gap: 1.25rem; }
+  .budget-form { grid-template-columns: 1fr; }
+  .budget-form label { grid-column: auto; }
+  .currency-input input { width: 100%; }
 }
 

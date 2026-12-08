@@ -49,6 +49,24 @@
         </article>
       </section>
 
+      <section class="panel budget-panel" aria-labelledby="budget-heading">
+        <div class="budget-panel__copy">
+          <p class="eyebrow">Grocery guardrail</p>
+          <h2 id="budget-heading">Weekly budget target</h2>
+          <p id="budget-message" role="status">Set a target to compare against the planned menu.</p>
+          <progress id="budget-progress" max="100" value="0">0%</progress>
+          <span id="budget-progress-text" class="budget-progress-text"></span>
+        </div>
+        <form id="budget-form" class="budget-form">
+          <label for="budget-target">Target amount</label>
+          <div class="currency-input">
+            <span aria-hidden="true">$</span>
+            <input id="budget-target" name="budget" type="number" min="1" step="0.01" required />
+          </div>
+          <button type="submit">Save target</button>
+        </form>
+      </section>
+
       <section class="panel" aria-labelledby="meal-plan-heading">
         <div class="panel__heading">
           <div>
