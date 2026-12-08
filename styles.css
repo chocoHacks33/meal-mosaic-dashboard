@@ -180,6 +180,39 @@ h1 {
   text-align: right;
 }
 
+.meal-controls {
+  display: grid;
+  grid-template-columns: auto minmax(11rem, 15rem) 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: #f8faf6;
+}
+
+.meal-controls label {
+  font-size: 0.82rem;
+  font-weight: 750;
+}
+
+.meal-controls select {
+  width: 100%;
+  padding: 0.55rem 2rem 0.55rem 0.7rem;
+  border: 1px solid #bdc8bf;
+  border-radius: 0.65rem;
+  color: var(--ink);
+  background: #fff;
+}
+
+.meal-controls p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: right;
+}
+
 .meal-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -305,5 +338,7 @@ footer {
   .metrics,
   .meal-grid { grid-template-columns: 1fr; }
   .metric-card { min-height: 8.5rem; }
+  .meal-controls { grid-template-columns: 1fr; }
+  .meal-controls p { text-align: left; }
 }
 
