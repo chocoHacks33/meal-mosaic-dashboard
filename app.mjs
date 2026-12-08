@@ -97,6 +97,48 @@ export function formatCurrency(value) {
   }).format(value);
 }
 
+export function summarizeCuisines(items) {
+  const totalServings = items.reduce((total, meal) => total + meal.servings, 0);
+  const grouped = items.reduce((summary, meal) => {
+    const current = summary.get(meal.cuisine) ?? { meals: 0, servings: 0, cost: 0 };
+    summary.set(meal.cuisine, {
+      meals: current.meals + 1,
+      servings: current.servings + meal.servings,
+      cost: current.cost + meal.cost,
+    });
+    return summary;
+  }, new Map());
+
+  return [...grouped.entries()]
+    .map(([cuisine, values]) => ({
+      cuisine,
+      ...values,
+      servingShare: totalServings ? Math.round((values.servings / totalServings) * 100) : 0,
+    }))
+    .sort((a, b) => b.servings - a.servings || a.cuisine.localeCompare(b.cuisine));
+}
+
+export function cuisineInsightsMarkup(items) {
+  return summarizeCuisines(items)
+    .map(
+      (insight) => `
+        <article class="cuisine-card">
+          <div class="cuisine-card__heading">
+            <h3>${escapeHtml(insight.cuisine)}</h3>
+            <strong>${insight.servingShare}%</strong>
+          </div>
+          <progress
+            max="100"
+            value="${insight.servingShare}"
+            aria-label="${escapeHtml(insight.cuisine)}: ${insight.servingShare}% of planned servings"
+          >${insight.servingShare}%</progress>
+          <p>${insight.servings} servings · ${insight.meals} ${insight.meals === 1 ? "meal" : "meals"} · ${formatCurrency(insight.cost)}</p>
+        </article>
+      `,
+    )
+    .join("");
+}
+
 function escapeHtml(value) {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -133,6 +175,11 @@ export function renderDashboard(documentRef = document, items = meals) {
   documentRef.querySelector("#average-protein").textContent = `${summary.averageProtein} g`;
   documentRef.querySelector("#total-prep").textContent = `${summary.prepMinutes} min`;
   documentRef.querySelector("#meal-list").innerHTML = items.map(mealCardMarkup).join("");
+  const cuisineSummary = summarizeCuisines(items);
+  documentRef.querySelector("#cuisine-insights").innerHTML = cuisineInsightsMarkup(items);
+  documentRef.querySelector("#cuisine-summary").textContent = cuisineSummary.length
+    ? `${cuisineSummary.length} cuisine styles; ${cuisineSummary[0].cuisine} leads with ${cuisineSummary[0].servings} servings.`
+    : "Add meals to see cuisine variety.";
 }
 
 if (typeof document !== "undefined") {
