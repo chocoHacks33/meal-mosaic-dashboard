@@ -4,7 +4,13 @@ Meal Mosaic is a small, dependency-free dashboard for reviewing a weekly meal pl
 
 ## Run locally
 
-Open `index.html` in a modern browser. No build step or package install is required.
+Start the built-in static server, then open <http://localhost:4173>:
+
+```bash
+npm start
+```
+
+No build step or package install is required.
 
 ## Check the project
 
