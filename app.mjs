@@ -97,6 +97,41 @@ export function formatCurrency(value) {
   }).format(value);
 }
 
+const dayOrder = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+export function buildPrepLoad(items) {
+  const minutesByDay = items.reduce((totals, meal) => {
+    totals.set(meal.day, (totals.get(meal.day) ?? 0) + meal.prepMinutes);
+    return totals;
+  }, new Map());
+
+  return dayOrder
+    .filter((day) => minutesByDay.has(day))
+    .map((day) => ({ day, minutes: minutesByDay.get(day) }));
+}
+
+export function prepChartMarkup(items) {
+  const load = buildPrepLoad(items);
+  const maximum = Math.max(...load.map(({ minutes }) => minutes), 1);
+
+  return load
+    .map(
+      ({ day, minutes }) => `
+        <li>
+          <div class="prep-chart__label"><span>${day.slice(0, 3)}</span><strong>${minutes} min</strong></div>
+          <div
+            class="prep-chart__track"
+            role="img"
+            aria-label="${day}: ${minutes} minutes of preparation"
+          >
+            <span style="--prep-width: ${Math.round((minutes / maximum) * 100)}%"></span>
+          </div>
+        </li>
+      `,
+    )
+    .join("");
+}
+
 function escapeHtml(value) {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -133,6 +168,7 @@ export function renderDashboard(documentRef = document, items = meals) {
   documentRef.querySelector("#average-protein").textContent = `${summary.averageProtein} g`;
   documentRef.querySelector("#total-prep").textContent = `${summary.prepMinutes} min`;
   documentRef.querySelector("#meal-list").innerHTML = items.map(mealCardMarkup).join("");
+  documentRef.querySelector("#prep-chart").innerHTML = prepChartMarkup(items);
 }
 
 if (typeof document !== "undefined") {
