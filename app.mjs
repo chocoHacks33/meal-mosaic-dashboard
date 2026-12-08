@@ -97,6 +97,10 @@ export function formatCurrency(value) {
   }).format(value);
 }
 
+export function filterMeals(items, type) {
+  return type === "all" ? [...items] : items.filter((meal) => meal.type === type);
+}
+
 function escapeHtml(value) {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -137,5 +141,18 @@ export function renderDashboard(documentRef = document, items = meals) {
 
 if (typeof document !== "undefined") {
   renderDashboard();
+  const typeFilter = document.querySelector("#meal-type-filter");
+  const status = document.querySelector("#meal-filter-status");
+
+  typeFilter.addEventListener("change", () => {
+    const visibleMeals = filterMeals(meals, typeFilter.value);
+    document.querySelector("#meal-list").innerHTML = visibleMeals.map(mealCardMarkup).join("");
+    status.textContent =
+      typeFilter.value === "all"
+        ? `Showing all ${visibleMeals.length} meals`
+        : `Showing ${visibleMeals.length} ${typeFilter.value.toLowerCase()} ${
+            visibleMeals.length === 1 ? "meal" : "meals"
+          }`;
+  });
 }
 

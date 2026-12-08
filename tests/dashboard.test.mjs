@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { formatCurrency, mealCardMarkup, meals, summarizeMeals } from "../app.mjs";
+import { filterMeals, formatCurrency, mealCardMarkup, meals, summarizeMeals } from "../app.mjs";
 
 test("sample menu contains distinct meal entries", () => {
   assert.equal(meals.length, 6);
@@ -34,4 +34,11 @@ test("meal cards include key planning details", () => {
   assert.match(card, /Prep ahead/);
   assert.match(card, /\$8\.40/);
   assert.equal(formatCurrency(12.5), "$12.50");
+});
+
+test("meal type filter returns only the requested meals", () => {
+  const lunches = filterMeals(meals, "Lunch");
+  assert.equal(lunches.length, 2);
+  assert.ok(lunches.every((meal) => meal.type === "Lunch"));
+  assert.deepEqual(filterMeals(meals, "all"), meals);
 });

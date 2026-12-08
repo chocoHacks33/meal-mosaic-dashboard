@@ -57,6 +57,16 @@
           </div>
           <p class="panel__note">A balanced sample week with repeat-friendly portions.</p>
         </div>
+        <div class="meal-controls">
+          <label for="meal-type-filter">Filter by meal type</label>
+          <select id="meal-type-filter">
+            <option value="all">All meal types</option>
+            <option value="Breakfast">Breakfast</option>
+            <option value="Lunch">Lunch</option>
+            <option value="Dinner">Dinner</option>
+          </select>
+          <p id="meal-filter-status" role="status">Showing all 6 meals</p>
+        </div>
         <div id="meal-list" class="meal-grid" aria-live="polite"></div>
       </section>
 
