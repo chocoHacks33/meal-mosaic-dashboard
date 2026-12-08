@@ -1,7 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { formatCurrency, mealCardMarkup, meals, summarizeMeals } from "../app.mjs";
+import {
+  cuisineInsightsMarkup,
+  formatCurrency,
+  mealCardMarkup,
+  meals,
+  summarizeCuisines,
+  summarizeMeals,
+} from "../app.mjs";
 
 test("sample menu contains distinct meal entries", () => {
   assert.equal(meals.length, 6);
@@ -34,4 +41,29 @@ test("meal cards include key planning details", () => {
   assert.match(card, /Prep ahead/);
   assert.match(card, /\$8\.40/);
   assert.equal(formatCurrency(12.5), "$12.50");
+});
+
+test("cuisine insights combine repeated cuisine styles", () => {
+  const secondNordicMeal = {
+    ...meals[0],
+    id: "nordic-lunch",
+    servings: 2,
+    cost: 4.1,
+  };
+  const insights = summarizeCuisines([...meals, secondNordicMeal]);
+  const nordic = insights.find((insight) => insight.cuisine === "Nordic-inspired");
+
+  assert.deepEqual(nordic, {
+    cuisine: "Nordic-inspired",
+    meals: 2,
+    servings: 5,
+    cost: 12.5,
+    servingShare: 19,
+  });
+});
+
+test("cuisine cards expose serving-share context", () => {
+  const markup = cuisineInsightsMarkup(meals);
+  assert.match(markup, /South Asian: 20% of planned servings/);
+  assert.match(markup, /5 servings · 1 meal · \$16\.25/);
 });
