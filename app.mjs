@@ -97,6 +97,17 @@ export function formatCurrency(value) {
   }).format(value);
 }
 
+export function filterMeals(items, query) {
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  if (!normalizedQuery) return [...items];
+
+  return items.filter((meal) =>
+    [meal.name, meal.cuisine, meal.day, meal.type, meal.status].some((value) =>
+      value.toLocaleLowerCase().includes(normalizedQuery),
+    ),
+  );
+}
+
 function escapeHtml(value) {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -132,10 +143,20 @@ export function renderDashboard(documentRef = document, items = meals) {
   documentRef.querySelector("#total-servings").textContent = String(summary.servings);
   documentRef.querySelector("#average-protein").textContent = `${summary.averageProtein} g`;
   documentRef.querySelector("#total-prep").textContent = `${summary.prepMinutes} min`;
-  documentRef.querySelector("#meal-list").innerHTML = items.map(mealCardMarkup).join("");
+  const resultCount = documentRef.querySelector("#meal-result-count");
+  if (resultCount) {
+    resultCount.textContent = `${items.length} ${items.length === 1 ? "meal" : "meals"} shown`;
+  }
+
+  documentRef.querySelector("#meal-list").innerHTML = items.length
+    ? items.map(mealCardMarkup).join("")
+    : '<p class="meal-grid__empty">No meals match your search.</p>';
 }
 
 if (typeof document !== "undefined") {
-  renderDashboard();
+  const searchInput = document.querySelector("#meal-search");
+  const updateSearchResults = () => renderDashboard(document, filterMeals(meals, searchInput.value));
+  searchInput.addEventListener("input", updateSearchResults);
+  updateSearchResults();
 }
 
