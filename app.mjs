@@ -97,6 +97,27 @@ export function formatCurrency(value) {
   }).format(value);
 }
 
+const weekdayOrder = new Map(
+  ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map(
+    (day, index) => [day, index],
+  ),
+);
+
+export function sortMeals(items, sortBy = "day") {
+  const sortedItems = [...items];
+  const sorters = {
+    day: (left, right) =>
+      (weekdayOrder.get(left.day) ?? Number.MAX_SAFE_INTEGER) -
+      (weekdayOrder.get(right.day) ?? Number.MAX_SAFE_INTEGER),
+    "name-asc": (left, right) => left.name.localeCompare(right.name),
+    "cost-desc": (left, right) => right.cost - left.cost,
+    "prep-asc": (left, right) => left.prepMinutes - right.prepMinutes,
+    "protein-desc": (left, right) => right.protein - left.protein,
+  };
+
+  return sortedItems.sort(sorters[sortBy] ?? sorters.day);
+}
+
 function escapeHtml(value) {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -136,6 +157,9 @@ export function renderDashboard(documentRef = document, items = meals) {
 }
 
 if (typeof document !== "undefined") {
-  renderDashboard();
+  const sortSelect = document.querySelector("#meal-sort");
+  const updateMealOrder = () => renderDashboard(document, sortMeals(meals, sortSelect.value));
+  sortSelect.addEventListener("change", updateMealOrder);
+  updateMealOrder();
 }
 

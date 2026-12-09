@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { formatCurrency, mealCardMarkup, meals, summarizeMeals } from "../app.mjs";
+import { formatCurrency, mealCardMarkup, meals, sortMeals, summarizeMeals } from "../app.mjs";
 
 test("sample menu contains distinct meal entries", () => {
   assert.equal(meals.length, 6);
@@ -34,4 +34,20 @@ test("meal cards include key planning details", () => {
   assert.match(card, /Prep ahead/);
   assert.match(card, /\$8\.40/);
   assert.equal(formatCurrency(12.5), "$12.50");
+});
+
+test("meal sorting supports useful planning orders without mutating the source list", () => {
+  assert.equal(sortMeals(meals, "name-asc")[0].id, "overnight-oats");
+  assert.equal(sortMeals(meals, "cost-desc")[0].id, "sheet-pan-vegetables");
+  assert.equal(sortMeals(meals, "prep-asc")[0].id, "overnight-oats");
+  assert.equal(sortMeals(meals, "protein-desc")[0].id, "sesame-noodles");
+  assert.equal(sortMeals(meals, "unknown")[0].day, "Monday");
+  assert.deepEqual(meals.map((meal) => meal.day), [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Sunday",
+  ]);
 });
