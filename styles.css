@@ -180,6 +180,27 @@ h1 {
   text-align: right;
 }
 
+.panel__aside {
+  display: grid;
+  justify-items: end;
+  gap: 0.75rem;
+}
+
+.print-button {
+  min-height: 2.5rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--sage-dark);
+  border-radius: 0.75rem;
+  color: #fff;
+  background: var(--sage-dark);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.print-button:hover {
+  background: #214f3c;
+}
+
 .meal-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -301,9 +322,110 @@ footer {
   }
 
   .week-badge { width: 100%; }
+  .panel__aside { justify-items: start; }
   .panel__note { max-width: none; text-align: left; }
   .metrics,
   .meal-grid { grid-template-columns: 1fr; }
   .metric-card { min-height: 8.5rem; }
+}
+
+@media print {
+  @page {
+    margin: 0.55in;
+  }
+
+  * {
+    print-color-adjust: exact;
+  }
+
+  body {
+    min-width: 0;
+    background: #fff;
+  }
+
+  .shell {
+    width: 100%;
+    padding: 0;
+  }
+
+  .hero {
+    align-items: start;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: 30pt;
+  }
+
+  .hero__lede {
+    max-width: none;
+    font-size: 9pt;
+  }
+
+  .week-badge,
+  .print-button,
+  footer {
+    display: none;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.35rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .metric-card {
+    min-height: 0;
+    padding: 0.65rem;
+    border-radius: 0.35rem;
+  }
+
+  .metric-card p {
+    margin-bottom: 0.35rem;
+    font-size: 7pt;
+  }
+
+  .metric-card strong {
+    font-size: 16pt;
+  }
+
+  .metric-card span {
+    font-size: 7pt;
+  }
+
+  .panel {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .panel__heading {
+    margin-bottom: 0.7rem;
+  }
+
+  .panel__heading h2 {
+    font-size: 18pt;
+  }
+
+  .panel__note {
+    font-size: 8pt;
+  }
+
+  .meal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .meal-card {
+    break-inside: avoid;
+    padding: 0.65rem;
+    border-radius: 0.35rem;
+  }
+
+  .meal-card__topline,
+  .meal-card__cuisine,
+  .meal-card__facts {
+    margin-bottom: 0.55rem;
+  }
 }
 
