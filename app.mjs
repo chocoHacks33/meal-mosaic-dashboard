@@ -97,6 +97,29 @@ export function formatCurrency(value) {
   }).format(value);
 }
 
+export function buildPlanSummary(items) {
+  const totals = summarizeMeals(items);
+  const mealLines = items.map(
+    (meal) =>
+      `${meal.day}: ${meal.name} — ${meal.type}, ${meal.servings} servings, ${meal.prepMinutes} min`,
+  );
+
+  return [
+    "Meal Mosaic weekly plan",
+    "",
+    ...mealLines,
+    "",
+    `Totals: ${formatCurrency(totals.cost)} · ${totals.servings} servings · ${totals.prepMinutes} min prep`,
+    `Average protein: ${totals.averageProtein} g per serving`,
+  ].join("\n");
+}
+
+export async function copyPlanSummary(items, clipboard = navigator.clipboard) {
+  const summary = buildPlanSummary(items);
+  await clipboard.writeText(summary);
+  return summary;
+}
+
 function escapeHtml(value) {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -135,7 +158,29 @@ export function renderDashboard(documentRef = document, items = meals) {
   documentRef.querySelector("#meal-list").innerHTML = items.map(mealCardMarkup).join("");
 }
 
+export function attachCopyButton(
+  documentRef = document,
+  items = meals,
+  clipboard = navigator.clipboard,
+) {
+  const button = documentRef.querySelector("#copy-plan");
+  const status = documentRef.querySelector("#copy-status");
+
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    try {
+      await copyPlanSummary(items, clipboard);
+      status.textContent = "Weekly plan copied.";
+    } catch {
+      status.textContent = "The weekly plan could not be copied. Try again.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
 if (typeof document !== "undefined") {
+  attachCopyButton();
   renderDashboard();
 }
 

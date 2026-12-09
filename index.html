@@ -55,7 +55,13 @@
             <p class="eyebrow">The menu</p>
             <h2 id="meal-plan-heading">This week’s meal plan</h2>
           </div>
-          <p class="panel__note">A balanced sample week with repeat-friendly portions.</p>
+          <div class="panel__aside">
+            <p class="panel__note">A balanced sample week with repeat-friendly portions.</p>
+            <div class="copy-action">
+              <button id="copy-plan" class="copy-button" type="button">Copy weekly plan</button>
+              <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
         </div>
         <div id="meal-list" class="meal-grid" aria-live="polite"></div>
       </section>

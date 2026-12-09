@@ -180,6 +180,46 @@ h1 {
   text-align: right;
 }
 
+.panel__aside {
+  display: grid;
+  justify-items: end;
+  gap: 0.75rem;
+}
+
+.copy-action {
+  display: flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.copy-button {
+  min-height: 2.5rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--sage-dark);
+  border-radius: 0.75rem;
+  color: #fff;
+  background: var(--sage-dark);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  background: #214f3c;
+}
+
+.copy-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.copy-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
 .meal-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -301,7 +341,9 @@ footer {
   }
 
   .week-badge { width: 100%; }
+  .panel__aside { justify-items: start; }
   .panel__note { max-width: none; text-align: left; }
+  .copy-action { align-items: start; flex-direction: column; }
   .metrics,
   .meal-grid { grid-template-columns: 1fr; }
   .metric-card { min-height: 8.5rem; }
