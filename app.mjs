@@ -135,7 +135,12 @@ export function renderDashboard(documentRef = document, items = meals) {
   documentRef.querySelector("#meal-list").innerHTML = items.map(mealCardMarkup).join("");
 }
 
+export function attachPrintButton(documentRef = document, printFn = () => window.print()) {
+  documentRef.querySelector("#print-plan")?.addEventListener("click", printFn);
+}
+
 if (typeof document !== "undefined") {
+  attachPrintButton();
   renderDashboard();
 }
 

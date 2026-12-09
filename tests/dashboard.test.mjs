@@ -1,7 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
-import { formatCurrency, mealCardMarkup, meals, summarizeMeals } from "../app.mjs";
+import {
+  attachPrintButton,
+  formatCurrency,
+  mealCardMarkup,
+  meals,
+  summarizeMeals,
+} from "../app.mjs";
 
 test("sample menu contains distinct meal entries", () => {
   assert.equal(meals.length, 6);
@@ -34,4 +41,25 @@ test("meal cards include key planning details", () => {
   assert.match(card, /Prep ahead/);
   assert.match(card, /\$8\.40/);
   assert.equal(formatCurrency(12.5), "$12.50");
+});
+
+test("print control opens a print dialog and the stylesheet protects card layout", () => {
+  let clickHandler;
+  let printCalls = 0;
+  const button = {
+    addEventListener(eventName, handler) {
+      assert.equal(eventName, "click");
+      clickHandler = handler;
+    },
+  };
+
+  attachPrintButton({ querySelector: () => button }, () => {
+    printCalls += 1;
+  });
+  clickHandler();
+
+  const styles = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+  assert.equal(printCalls, 1);
+  assert.match(styles, /@media print/);
+  assert.match(styles, /break-inside: avoid/);
 });
