@@ -22,7 +22,7 @@ The check command validates the browser module and runs the Node test suite.
 
 ## What is included
 
-- Responsive weekly meal cards with type, cuisine, servings, and prep details
+- Compact responsive meal cards with narrow-screen overflow protection
 - Summary metrics for cost, protein, portions, and prep time
 - Accessible semantic structure and visible focus styles
 - Pure data helpers covered by built-in Node tests
