@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { formatCurrency, mealCardMarkup, meals, summarizeMeals } from "../app.mjs";
+import { filterMeals, formatCurrency, mealCardMarkup, meals, summarizeMeals } from "../app.mjs";
 
 test("sample menu contains distinct meal entries", () => {
   assert.equal(meals.length, 6);
@@ -34,4 +34,15 @@ test("meal cards include key planning details", () => {
   assert.match(card, /Prep ahead/);
   assert.match(card, /\$8\.40/);
   assert.equal(formatCurrency(12.5), "$12.50");
+});
+
+test("search matches useful meal fields without mutating the source list", () => {
+  assert.deepEqual(filterMeals(meals, "  batch COOK ").map((meal) => meal.id), [
+    "lentil-curry",
+    "sheet-pan-vegetables",
+  ]);
+  assert.deepEqual(filterMeals(meals, "Wednesday").map((meal) => meal.id), ["lentil-curry"]);
+  assert.deepEqual(filterMeals(meals, "south asian").map((meal) => meal.id), ["lentil-curry"]);
+  assert.equal(filterMeals(meals, "").length, meals.length);
+  assert.notEqual(filterMeals(meals, ""), meals);
 });

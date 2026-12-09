@@ -57,6 +57,18 @@
           </div>
           <p class="panel__note">A balanced sample week with repeat-friendly portions.</p>
         </div>
+        <div class="panel__toolbar">
+          <label class="search-field" for="meal-search">
+            <span>Search the plan</span>
+            <input
+              id="meal-search"
+              type="search"
+              placeholder="Meal, cuisine, day, or status"
+              autocomplete="off"
+            />
+          </label>
+          <p id="meal-result-count" class="result-count" aria-live="polite"></p>
+        </div>
         <div id="meal-list" class="meal-grid" aria-live="polite"></div>
       </section>
 
