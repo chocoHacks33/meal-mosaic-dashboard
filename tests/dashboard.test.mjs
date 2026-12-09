@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import { formatCurrency, mealCardMarkup, meals, summarizeMeals } from "../app.mjs";
 
@@ -34,4 +35,12 @@ test("meal cards include key planning details", () => {
   assert.match(card, /Prep ahead/);
   assert.match(card, /\$8\.40/);
   assert.equal(formatCurrency(12.5), "$12.50");
+});
+
+test("mobile styles keep dashboard cards compact without overflowing narrow screens", () => {
+  const styles = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+  assert.match(styles, /@media \(max-width: 620px\)/);
+  assert.match(styles, /repeat\(4, minmax\(0, 1fr\)\)/);
+  assert.match(styles, /overflow-wrap: anywhere/);
+  assert.match(styles, /@media \(max-width: 400px\)/);
 });

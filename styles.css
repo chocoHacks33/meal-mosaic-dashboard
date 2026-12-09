@@ -302,8 +302,57 @@ footer {
 
   .week-badge { width: 100%; }
   .panel__note { max-width: none; text-align: left; }
-  .metrics,
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
   .meal-grid { grid-template-columns: 1fr; }
-  .metric-card { min-height: 8.5rem; }
+
+  .metric-card {
+    min-height: 0;
+    padding: 1rem;
+  }
+
+  .metric-card p {
+    margin-bottom: 0.65rem;
+  }
+
+  .panel {
+    padding: 1rem;
+  }
+
+  .meal-card {
+    padding: 1rem;
+  }
+
+  .meal-card__topline {
+    margin-bottom: 0.75rem;
+  }
+
+  .meal-card h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .meal-card__cuisine {
+    margin-bottom: 0.9rem;
+  }
+
+  .meal-card__facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.35rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .meal-card__facts div {
+    min-width: 0;
+    padding: 0.55rem 0.25rem 0;
+  }
+
+  .meal-card__facts dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 400px) {
+  .meal-card__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
