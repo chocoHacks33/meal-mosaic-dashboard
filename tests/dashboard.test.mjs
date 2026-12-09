@@ -58,5 +58,5 @@ test("copyable plan summary includes every meal and useful weekly totals", async
   assert.match(summary, /Monday: Berry overnight oats/);
   assert.match(summary, /Sunday: Harissa sheet-pan vegetables/);
   assert.match(summary, /Totals: \$85\.50 · 25 servings · 152 min prep/);
-  assert.match(summary, /Average protein: 21 g per meal/);
+  assert.match(summary, /Average protein: 21 g per serving/);
 });

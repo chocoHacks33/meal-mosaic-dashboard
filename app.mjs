@@ -110,7 +110,7 @@ export function buildPlanSummary(items) {
     ...mealLines,
     "",
     `Totals: ${formatCurrency(totals.cost)} · ${totals.servings} servings · ${totals.prepMinutes} min prep`,
-    `Average protein: ${totals.averageProtein} g per meal`,
+    `Average protein: ${totals.averageProtein} g per serving`,
   ].join("\n");
 }
 
