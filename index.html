@@ -57,6 +57,18 @@
           </div>
           <p class="panel__note">A balanced sample week with repeat-friendly portions.</p>
         </div>
+        <div class="panel__toolbar">
+          <label class="sort-field" for="meal-sort">
+            <span>Sort meals</span>
+            <select id="meal-sort">
+              <option value="day">Weekday</option>
+              <option value="name-asc">Meal name A–Z</option>
+              <option value="cost-desc">Highest cost</option>
+              <option value="prep-asc">Shortest prep time</option>
+              <option value="protein-desc">Highest protein</option>
+            </select>
+          </label>
+        </div>
         <div id="meal-list" class="meal-grid" aria-live="polite"></div>
       </section>
 
