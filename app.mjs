@@ -132,7 +132,11 @@ export function renderDashboard(documentRef = document, items = meals) {
   documentRef.querySelector("#total-servings").textContent = String(summary.servings);
   documentRef.querySelector("#average-protein").textContent = `${summary.averageProtein} g`;
   documentRef.querySelector("#total-prep").textContent = `${summary.prepMinutes} min`;
-  documentRef.querySelector("#meal-list").innerHTML = items.map(mealCardMarkup).join("");
+  documentRef.querySelector("#plan-count").textContent =
+    `${items.length} ${items.length === 1 ? "meal" : "meals"} ready`;
+  documentRef.querySelector("#meal-list").innerHTML = items.length
+    ? items.map(mealCardMarkup).join("")
+    : "<p>No meals planned this week.</p>";
 }
 
 if (typeof document !== "undefined") {
