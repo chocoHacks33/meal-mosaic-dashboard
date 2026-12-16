@@ -126,7 +126,15 @@ export function mealCardMarkup(meal) {
   `;
 }
 
+export function coverageNote(items) {
+  const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const planned = new Set(items.map(meal => meal.day));
+  const gaps = days.filter(day => !planned.has(day));
+  return gaps.length ? "No meals planned for " + gaps.join(", ") + "." : "All seven days covered.";
+}
+
 export function renderDashboard(documentRef = document, items = meals) {
+  documentRef.querySelector("#coverage").textContent = coverageNote(items);
   const summary = summarizeMeals(items);
   documentRef.querySelector("#total-cost").textContent = formatCurrency(summary.cost);
   documentRef.querySelector("#total-servings").textContent = String(summary.servings);
