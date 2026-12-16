@@ -106,6 +106,10 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
+export function portionPrice({ cost, servings }) {
+  return servings > 0 ? formatCurrency(cost / servings) + " per portion" : "";
+}
+
 export function mealCardMarkup(meal) {
   return `
     <article class="meal-card">
@@ -119,7 +123,7 @@ export function mealCardMarkup(meal) {
         <div><dt>Servings</dt><dd>${meal.servings}</dd></div>
         <div><dt>Protein</dt><dd>${meal.protein} g</dd></div>
         <div><dt>Prep</dt><dd>${meal.prepMinutes} min</dd></div>
-        <div><dt>Cost</dt><dd>${formatCurrency(meal.cost)}</dd></div>
+        <div><dt>Cost</dt><dd>${formatCurrency(meal.cost)}<br><small>${portionPrice(meal)}</small></dd></div>
       </dl>
       <p class="meal-card__status"><span aria-hidden="true"></span>${escapeHtml(meal.status)}</p>
     </article>
@@ -128,6 +132,7 @@ export function mealCardMarkup(meal) {
 
 export function renderDashboard(documentRef = document, items = meals) {
   const summary = summarizeMeals(items);
+  documentRef.querySelector("#portion-price").textContent = portionPrice(summary);
   documentRef.querySelector("#total-cost").textContent = formatCurrency(summary.cost);
   documentRef.querySelector("#total-servings").textContent = String(summary.servings);
   documentRef.querySelector("#average-protein").textContent = `${summary.averageProtein} g`;
