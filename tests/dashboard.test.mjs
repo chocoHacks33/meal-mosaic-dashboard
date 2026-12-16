@@ -12,7 +12,7 @@ test("summary totals cost, servings, protein, and prep time", () => {
   assert.deepEqual(summarizeMeals(meals), {
     cost: 85.5,
     servings: 25,
-    protein: 128,
+    protein: 535,
     prepMinutes: 152,
     averageProtein: 21,
   });

@@ -78,7 +78,7 @@ export function summarizeMeals(items) {
     (summary, meal) => ({
       cost: summary.cost + meal.cost,
       servings: summary.servings + meal.servings,
-      protein: summary.protein + meal.protein,
+      protein: summary.protein + meal.protein * meal.servings,
       prepMinutes: summary.prepMinutes + meal.prepMinutes,
     }),
     { cost: 0, servings: 0, protein: 0, prepMinutes: 0 },
@@ -86,7 +86,7 @@ export function summarizeMeals(items) {
 
   return {
     ...totals,
-    averageProtein: items.length ? Math.round(totals.protein / items.length) : 0,
+    averageProtein: totals.servings ? Math.round(totals.protein / totals.servings) : 0,
   };
 }
 
