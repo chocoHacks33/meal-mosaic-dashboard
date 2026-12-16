@@ -116,9 +116,9 @@ export function mealCardMarkup(meal) {
       <h3>${escapeHtml(meal.name)}</h3>
       <p class="meal-card__cuisine">${escapeHtml(meal.cuisine)}</p>
       <dl class="meal-card__facts">
-        <div><dt>Servings</dt><dd>${meal.servings}</dd></div>
-        <div><dt>Protein</dt><dd>${meal.protein} g</dd></div>
-        <div><dt>Prep</dt><dd>${meal.prepMinutes} min</dd></div>
+        <div><dt>Servings</dt><dd>${escapeHtml(meal.servings)}</dd></div>
+        <div><dt>Protein</dt><dd>${escapeHtml(meal.protein)} g</dd></div>
+        <div><dt>Prep</dt><dd>${escapeHtml(meal.prepMinutes)} min</dd></div>
         <div><dt>Cost</dt><dd>${formatCurrency(meal.cost)}</dd></div>
       </dl>
       <p class="meal-card__status"><span aria-hidden="true"></span>${escapeHtml(meal.status)}</p>
