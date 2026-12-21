@@ -126,7 +126,14 @@ export function mealCardMarkup(meal) {
   `;
 }
 
+export function prepEfficiency(rows) {
+  const { prepMinutes, servings } = summarizeMeals(rows);
+  if (!servings) return "No portions planned";
+  return `${(prepMinutes / servings).toFixed(1)} min per portion`;
+}
+
 export function renderDashboard(documentRef = document, items = meals) {
+  documentRef.querySelector("#prep-efficiency").textContent = prepEfficiency(items);
   const summary = summarizeMeals(items);
   documentRef.querySelector("#total-cost").textContent = formatCurrency(summary.cost);
   documentRef.querySelector("#total-servings").textContent = String(summary.servings);
