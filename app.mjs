@@ -126,7 +126,15 @@ export function mealCardMarkup(meal) {
   `;
 }
 
+export function batchPortions(rows) {
+  const portions = rows
+    .filter(meal => meal.status === "Batch cook")
+    .reduce((sum, meal) => sum + meal.servings, 0);
+  return `${portions} from batch cooking`;
+}
+
 export function renderDashboard(documentRef = document, items = meals) {
+  documentRef.querySelector("#batch-portions").textContent = batchPortions(items);
   const summary = summarizeMeals(items);
   documentRef.querySelector("#total-cost").textContent = formatCurrency(summary.cost);
   documentRef.querySelector("#total-servings").textContent = String(summary.servings);
