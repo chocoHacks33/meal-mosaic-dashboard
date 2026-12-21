@@ -126,7 +126,15 @@ export function mealCardMarkup(meal) {
   `;
 }
 
+export function dinnerSpend(rows) {
+  const cost = rows
+    .filter(meal => meal.type === "Dinner")
+    .reduce((sum, meal) => sum + meal.cost, 0);
+  return `${formatCurrency(cost)} for dinners`;
+}
+
 export function renderDashboard(documentRef = document, items = meals) {
+  documentRef.querySelector("#dinner-spend").textContent = dinnerSpend(items);
   const summary = summarizeMeals(items);
   documentRef.querySelector("#total-cost").textContent = formatCurrency(summary.cost);
   documentRef.querySelector("#total-servings").textContent = String(summary.servings);
