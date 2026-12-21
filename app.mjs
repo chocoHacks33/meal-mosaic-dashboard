@@ -126,7 +126,16 @@ export function mealCardMarkup(meal) {
   `;
 }
 
+export function proteinRange(rows) {
+  if (!rows.length) return "No recipes";
+  const grams = rows.map(meal => meal.protein);
+  const low = Math.min(...grams);
+  const high = Math.max(...grams);
+  return low === high ? "Same per serving across recipes" : `${low}–${high} g per serving`;
+}
+
 export function renderDashboard(documentRef = document, items = meals) {
+  documentRef.querySelector("#protein-range").textContent = proteinRange(items);
   const summary = summarizeMeals(items);
   documentRef.querySelector("#total-cost").textContent = formatCurrency(summary.cost);
   documentRef.querySelector("#total-servings").textContent = String(summary.servings);
