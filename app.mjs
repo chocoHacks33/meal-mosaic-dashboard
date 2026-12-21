@@ -126,7 +126,14 @@ export function mealCardMarkup(meal) {
   `;
 }
 
+export function quickDays(rows) {
+  const days = new Set(rows.filter(meal => meal.prepMinutes <= 20).map(meal => meal.day));
+  if (!days.size) return "No meals with prep in 20 minutes or less";
+  return `Prep in 20 min or less on ${[...days].join(", ")}`;
+}
+
 export function renderDashboard(documentRef = document, items = meals) {
+  documentRef.querySelector("#quick-options").textContent = quickDays(items);
   const summary = summarizeMeals(items);
   documentRef.querySelector("#total-cost").textContent = formatCurrency(summary.cost);
   documentRef.querySelector("#total-servings").textContent = String(summary.servings);
