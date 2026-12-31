@@ -126,7 +126,21 @@ export function mealCardMarkup(meal) {
   `;
 }
 
+export function advancePrep(items) {
+  const queue = items.filter(({ status }) => status === "Prep ahead" || status === "Batch cook");
+  const minutes = queue.reduce((sum, meal) => sum + meal.prepMinutes, 0);
+  return {
+    label: queue.length ? minutes + " min of active preparation" : "No advance prep scheduled",
+    list: queue.map(meal =>
+      `<li>${escapeHtml(meal.day)} · ${escapeHtml(meal.name)} (${escapeHtml(meal.prepMinutes)} min)</li>`
+    ).join("")
+  };
+}
+
 export function renderDashboard(documentRef = document, items = meals) {
+  const prep = advancePrep(items);
+  documentRef.querySelector("#advance-time").textContent = prep.label;
+  documentRef.querySelector("#advance-list").innerHTML = prep.list;
   const summary = summarizeMeals(items);
   documentRef.querySelector("#total-cost").textContent = formatCurrency(summary.cost);
   documentRef.querySelector("#total-servings").textContent = String(summary.servings);
