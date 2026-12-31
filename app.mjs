@@ -90,6 +90,16 @@ export function summarizeMeals(items) {
   };
 }
 
+export function dailyCosts(items) {
+  const cents = new Map();
+  for (const { day, cost } of items) {
+    cents.set(day, (cents.get(day) ?? 0) + Math.round(cost * 100));
+  }
+  return Array.from(cents, ([day, total]) =>
+    `<li>${escapeHtml(day)} · ${formatCurrency(total / 100)}</li>`
+  ).join("");
+}
+
 export function formatCurrency(value) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -128,6 +138,7 @@ export function mealCardMarkup(meal) {
 
 export function renderDashboard(documentRef = document, items = meals) {
   const summary = summarizeMeals(items);
+  documentRef.querySelector("#day-costs").innerHTML = dailyCosts(items);
   documentRef.querySelector("#total-cost").textContent = formatCurrency(summary.cost);
   documentRef.querySelector("#total-servings").textContent = String(summary.servings);
   documentRef.querySelector("#average-protein").textContent = `${summary.averageProtein} g`;
