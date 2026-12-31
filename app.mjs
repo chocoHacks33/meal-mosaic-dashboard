@@ -133,6 +133,7 @@ export function renderDashboard(documentRef = document, items = meals) {
   documentRef.querySelector("#average-protein").textContent = `${summary.averageProtein} g`;
   documentRef.querySelector("#total-prep").textContent = `${summary.prepMinutes} min`;
   documentRef.querySelector("#meal-list").innerHTML = items.map(mealCardMarkup).join("");
+  documentRef.querySelector("#menu-status").textContent = "Menu loaded";
 }
 
 if (typeof document !== "undefined") {
