@@ -11,7 +11,8 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main class="shell">
+    <p class="shell" role="status" id="loading">Loading the meal plan…</p>
+    <main class="shell" hidden>
       <header class="hero">
         <div>
           <p class="eyebrow">Weekly kitchen plan</p>
@@ -65,7 +66,11 @@
       </footer>
     </main>
 
-    <script type="module" src="app.mjs"></script>
+    <noscript>
+      <style>#loading { display: none; }</style>
+      <p class="shell">Enable JavaScript to calculate totals and display the menu.</p>
+    </noscript>
+    <script type="module" src="startup.mjs"></script>
   </body>
 </html>
 
