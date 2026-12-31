@@ -1,16 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { renderDashboard } from "../app.mjs";
+import { start } from "../startup.mjs";
 
-import { readFileSync } from "node:fs";
-
-test("readiness follows a successful render", () => {
-  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /Waiting for menu/);
-  assert.match(html, /<noscript>/);
-  assert.doesNotMatch(html, /6 meals ready|\$0\.00/);
-  const status = {};
-  const page = { querySelector: id => id === "#menu-status" ? status : {} };
-  renderDashboard(page);
-  assert.equal(status.textContent, "Menu loaded");
+test("keeps placeholders hidden on failure and reveals a successful render", async t => {
+  t.mock.method(console, "error", () => {});
+  const main = { hidden: true };
+  const status = { remove() { this.removed = true; } };
+  const page = { querySelector: selector => selector === "main" ? main : status };
+  await start(page, async () => { throw new Error("offline"); });
+  assert.equal(main.hidden, true);
+  assert.match(status.textContent, /reload/);
+  await start(page, async () => {});
+  assert.equal(main.hidden, false);
+  assert.equal(status.removed, true);
 });

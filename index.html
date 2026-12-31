@@ -11,7 +11,8 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main class="shell">
+    <p class="shell" role="status" id="loading">Loading the meal plan…</p>
+    <main class="shell" hidden>
       <header class="hero">
         <div>
           <p class="eyebrow">Weekly kitchen plan</p>
@@ -22,29 +23,29 @@
         </div>
         <div class="week-badge" aria-label="Plan status">
           <span>Plan status</span>
-          <strong id="menu-status">Waiting for menu</strong>
+          <strong>6 meals ready</strong>
         </div>
       </header>
 
       <section class="metrics" aria-label="Weekly meal summary">
         <article class="metric-card metric-card--sage">
           <p>Planned spend</p>
-          <strong id="total-cost">&mdash;</strong>
+          <strong id="total-cost">$0.00</strong>
           <span>across the full menu</span>
         </article>
         <article class="metric-card metric-card--peach">
           <p>Total servings</p>
-          <strong id="total-servings">&mdash;</strong>
+          <strong id="total-servings">0</strong>
           <span>portions prepared</span>
         </article>
         <article class="metric-card metric-card--sky">
           <p>Average protein</p>
-          <strong id="average-protein">&mdash;</strong>
+          <strong id="average-protein">0 g</strong>
           <span>per serving</span>
         </article>
         <article class="metric-card metric-card--sand">
           <p>Kitchen time</p>
-          <strong id="total-prep">&mdash;</strong>
+          <strong id="total-prep">0 min</strong>
           <span>active preparation</span>
         </article>
       </section>
@@ -65,8 +66,11 @@
       </footer>
     </main>
 
-    <noscript><p class="shell">Enable JavaScript to calculate totals and display the menu.</p></noscript>
-    <script type="module" src="app.mjs"></script>
+    <noscript>
+      <style>#loading { display: none; }</style>
+      <p class="shell">Enable JavaScript to calculate totals and display the menu.</p>
+    </noscript>
+    <script type="module" src="startup.mjs"></script>
   </body>
 </html>
 
