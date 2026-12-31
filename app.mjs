@@ -108,12 +108,12 @@ function escapeHtml(value) {
 
 export function mealCardMarkup(meal) {
   return `
-    <article class="meal-card">
+    <article class="meal-card" id="meal-${escapeHtml(meal.id)}">
       <div class="meal-card__topline">
         <span class="meal-card__day">${escapeHtml(meal.day)}</span>
         <span class="meal-card__type">${escapeHtml(meal.type)}</span>
       </div>
-      <h3>${escapeHtml(meal.name)}</h3>
+      <h3><a href="#meal-${encodeURIComponent(meal.id)}">${escapeHtml(meal.name)}</a></h3>
       <p class="meal-card__cuisine">${escapeHtml(meal.cuisine)}</p>
       <dl class="meal-card__facts">
         <div><dt>Servings</dt><dd>${meal.servings}</dd></div>

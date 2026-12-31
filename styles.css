@@ -1,3 +1,8 @@
+.meal-card:target { outline: 3px solid var(--sage-dark); outline-offset: 3px; }
+.meal-card { scroll-margin-block: 1rem; }
+.meal-card h3 a { color: inherit; text-underline-offset: 0.2em; }
+.meal-card h3 a:focus-visible { outline: 2px solid currentColor; }
+
 :root {
   color-scheme: light;
   --ink: #20302b;
